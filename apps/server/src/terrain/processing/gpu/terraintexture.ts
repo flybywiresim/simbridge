@@ -140,9 +140,9 @@ export class TerrainTexture {
 }
 
 /**
- * Proves the packed layout on this GPU and GPU.js build: uploads known elevations
- * and reads them back through a kernel that indexes and decodes them the way the
- * terrain kernels do. Throws on the first difference.
+ * Uploads known elevations and reads them back through a kernel
+ * that indexes and decodes them the way the terrain kernels do.
+ * Throws on the first difference.
  */
 export function verifyPackedTerrain(gpu: GPU): void {
   const texture = new TerrainTexture(gpu);

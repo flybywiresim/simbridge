@@ -284,9 +284,8 @@ export class MapHandler {
     this.currentGroundTruthPosition = position;
     const lookup = this.worldmap.createGridLookupTable(position, GpuMaxPixelSize, GpuMaxPixelSize, DefaultTileSize);
     const tilesLoaded = this.worldmap.updatePosition(lookup.grid);
-    // A shifted grid can contain the same number of tiles without loading new land.
-    // Every grid row is one tile row over the same contiguous column window, so
-    // the window and the tile row of each grid row identify the whole grid.
+    // Rebuild the map when it covers a different set of tiles. For example, if the
+    // new eastern edge is all water, tilesLoaded stays false even though the map moved.
     const gridKey =
       lookup.grid[0][0].column + ':' + lookup.grid[0].length + ':' + lookup.grid.map((row) => row[0].row).join(',');
 
