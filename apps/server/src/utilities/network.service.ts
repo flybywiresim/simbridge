@@ -1,4 +1,4 @@
-import { AddressInfo, createConnection, isIP } from 'net';
+import { AddressInfo, createConnection, isIPv4 } from 'net';
 import { platform } from 'os';
 import { execSync } from 'child_process';
 import { Inject, Injectable, Logger, OnApplicationShutdown } from '@nestjs/common';
@@ -134,7 +134,7 @@ export class NetworkService implements OnApplicationShutdown {
   async getLocalIp(defaultToLocalhost = false): Promise<string | undefined> {
     const configuredIp = this.serverConf.ip?.trim();
     if (configuredIp) {
-      if (isIP(configuredIp) !== 0) {
+      if (isIPv4(configuredIp)) {
         return configuredIp;
       }
       this.logger.warn(
