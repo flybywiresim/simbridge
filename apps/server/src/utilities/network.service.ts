@@ -3,7 +3,7 @@ import { platform } from 'os';
 import { execSync } from 'child_process';
 import { Inject, Injectable, Logger, OnApplicationShutdown } from '@nestjs/common';
 import { ConfigType } from '@nestjs/config';
-import * as createMDNSServer from 'multicast-dns';
+import createMDNSServer from 'multicast-dns';
 import { MulticastDNS, QueryPacket } from 'multicast-dns';
 import { StringAnswer } from 'dns-packet';
 import { RemoteInfo } from 'dgram';
