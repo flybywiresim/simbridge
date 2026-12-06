@@ -9,6 +9,7 @@ export const defaultProperties = {
   server: {
     port: 8380,
     hidden: true,
+    ip: null,
     closeWithMSFS: false,
   },
   printer: {
