@@ -17,6 +17,8 @@ import { defaultProperties } from './config/properties-loader';
 
 declare const module: any;
 
+const logger = new Logger('Bootstrap');
+
 const dirs = ['resources/logs', 'resources/coroutes', 'resources/pdfs', 'resources/images'];
 
 async function bootstrap() {
@@ -59,11 +61,7 @@ async function bootstrap() {
 
   await app.listen(port);
 
-  const logger = app.get(WINSTON_MODULE_NEST_PROVIDER);
-  logger.log(
-    `FlyByWire SimBridge started on: http://${await app.get(NetworkService).getLocalIp(true)}:${port}`,
-    'NestApplication',
-  );
+  logger.log(`FlyByWire SimBridge started on: http://${await app.get(NetworkService).getLocalIp(true)}:${port}`);
 
   if (platform() === 'win32' && isConsoleHidden) {
     hideConsole();
@@ -86,7 +84,7 @@ function generateResourceFolders() {
     try {
       mkdirSync(actualDir, { recursive: true });
     } catch (error) {
-      Logger.warn(`Could not create resource directory "${actualDir}": ${error}`, 'Configuration');
+      logger.warn(`Could not create resource directory "${actualDir}": ${error}`);
     }
   });
 }
@@ -99,6 +97,6 @@ function generateDefaultProperties() {
       writeFileSync(propertiesFilePath, JSON.stringify(defaultProperties), { flag: 'wx' });
     }
   } catch (error) {
-    Logger.warn(`Could not create configuration file "${propertiesFilePath}": ${error}`, 'Configuration');
+    logger.warn(`Could not create configuration file "${propertiesFilePath}": ${error}`);
   }
 }

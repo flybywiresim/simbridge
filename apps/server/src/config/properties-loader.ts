@@ -3,6 +3,8 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { getSimbridgeDir } from '../utilities/pathUtil';
 
+const logger = new Logger('Configuration');
+
 export const defaultProperties = {
   server: {
     port: 8380,
@@ -47,10 +49,9 @@ export function loadProperties(): typeof defaultProperties {
       .filter((key) => error?.[key] !== undefined)
       .map((key) => `${key}=${JSON.stringify(error[key])}`)
       .join(', ');
-    Logger.warn(
+    logger.warn(
       `Could not load configuration from "${configPath}": ${error}${details ? ` (${details})` : ''}. ` +
         'Using default settings (port 8380, printing disabled). The existing file will not be overwritten.',
-      'Configuration',
     );
     properties = {
       server: { ...defaultProperties.server },
